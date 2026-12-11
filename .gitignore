@@ -1,0 +1,26 @@
+# Secretos locales
+.env
+.env.*
+!.env.example
+
+# Entornos y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / frontend (si decides usarlo)
+node_modules/
+dist/
+
+# Insumos del examen (no deben incluirse en el repositorio)
+insumos/
+*.tar.bz2
+cartografia_e*.sql
+lotes_dictamen.zip
+
+# Bitácoras y lotes locales
+*.log
+lotes/
