@@ -1,0 +1,40 @@
+# Extra: levanta PostGIS, inicializa la base y sirve API + página en http://localhost:8000
+# Uso: docker compose up --build   (lee PGPASSWORD e INSUMOS_DIR del archivo .env)
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: examen
+      POSTGRES_DB: examen
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Define PGPASSWORD en .env}
+    ports:
+      - "5433:5432"   # 5433 para no chocar con el PostgreSQL local del equipo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U examen -d examen"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  init:
+    build: .
+    command: ["sh", "scripts/inicializar.sh"]
+    environment: &conexion
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: examen
+      PGUSER: examen
+      PGPASSWORD: ${PGPASSWORD}
+    volumes:
+      - ${INSUMOS_DIR:-../insumos}:/insumos:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    environment: *conexion
+    ports:
+      - "8000:8000"
+    depends_on:
+      init:
+        condition: service_completed_successfully
