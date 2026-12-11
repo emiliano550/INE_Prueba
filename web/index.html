@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avance del dictamen cartográfico</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+        integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div>
+      <h1>Avance del dictamen cartográfico</h1>
+      <p class="subtitulo">Seguimiento de lotes &middot; Información ficticia</p>
+    </div>
+    <div class="control-lote">
+      <label for="selector-lote">Lote</label>
+      <select id="selector-lote" disabled>
+        <option>Sin lotes cargados</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="mapa-contenedor" aria-label="Mapa temático">
+      <div id="mapa"></div>
+    </section>
+
+    <aside class="panel">
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+      <section class="tarjeta">
+        <h2>Resumen del lote</h2>
+        <div id="resumen">
+          <table class="tabla-resumen">
+            <tbody>
+              <tr><th scope="row">Universo</th><td data-campo="universo">&ndash;</td></tr>
+              <tr><th scope="row">Dictaminadas</th><td data-campo="dictaminadas">&ndash;</td></tr>
+              <tr><th scope="row">% de avance</th><td data-campo="pct_avance">&ndash;</td></tr>
+              <tr><th scope="row">NO CAMBIAR</th><td data-campo="NO CAMBIAR">&ndash;</td></tr>
+              <tr><th scope="row">CAMBIAR</th><td data-campo="CAMBIAR">&ndash;</td></tr>
+              <tr><th scope="row">VERIFICAR</th><td data-campo="VERIFICAR">&ndash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Capas y leyenda</h2>
+        <fieldset class="capas">
+          <legend class="oculto">Capas activas</legend>
+          <label><input type="checkbox" id="capa-bged" checked>
+            <span class="muestra linea-bged"></span> Manzanas BGED</label>
+          <label><input type="checkbox" id="capa-ref" checked>
+            <span class="muestra linea-ref"></span> Manzanas referencia (nov-2024)</label>
+          <label><input type="checkbox" id="capa-secciones" checked>
+            <span class="muestra punto-sec"></span> Avance por sección</label>
+        </fieldset>
+        <h3>Relleno BGED (resolución vigente)</h3>
+        <ul class="leyenda">
+          <li><span class="muestra" style="background:#4575b4"></span> NO CAMBIAR</li>
+          <li><span class="muestra" style="background:#f46d43"></span> CAMBIAR</li>
+          <li><span class="muestra" style="background:#762a83"></span> VERIFICAR</li>
+          <li><span class="muestra sin-relleno"></span> Sin dictamen (sin relleno)</li>
+        </ul>
+        <h3>Clases de sección (% de avance)</h3>
+        <ul class="leyenda">
+          <li><span class="muestra circulo" style="background:#9e9e9e"></span> gris: 0 %</li>
+          <li><span class="muestra circulo" style="background:#d73027"></span> rojo: &gt; 0 y &lt; 30 %</li>
+          <li><span class="muestra circulo" style="background:#fee08b"></span> amarillo: 30 a &lt; 70 %</li>
+          <li><span class="muestra circulo" style="background:#1a9850"></span> verde: &ge; 70 %</li>
+        </ul>
+        <p class="nota">Modo en vivo: la página revisa cada 15 s si hay lotes nuevos.</p>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Avance acumulado por lote</h2>
+        <div class="grafica-contenedor">
+          <canvas id="grafica-avance" aria-label="Porcentaje de avance acumulado por lote" role="img"></canvas>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+          integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"
+          integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG"
+          crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
