@@ -1,6 +1,6 @@
 # Reporte de resultados
 
-Generado con `python -m scripts.generar_reporte` el 2026-12-11 16:18, sobre la base `examen` después de ejecutar `sql/consultas_postgis.sql`, `sql/esquema_dictamen.sql` y el ETL (`python -m etl.cargar_lotes <lotes_dictamen.zip>`).
+Generado con `python -m scripts.generar_reporte` el 2026-12-11 18:21, sobre la base `examen` después de ejecutar `sql/consultas_postgis.sql`, `sql/esquema_dictamen.sql` y el ETL (`python -m etl.cargar_lotes <lotes_dictamen.zip>`).
 
 ## 1. Consultas del ejercicio 1
 
